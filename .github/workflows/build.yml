@@ -1,0 +1,36 @@
+name: build-kernel
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v6
+      - name: Get source and apply patches
+        run: |
+          mkdir -p packages/sources
+          cd packages/sources
+          git init -q
+          git fetch --depth 1 https://github.com/KharaMe-devices/kernel_realme_r5x.git be4f06165cd0a576ea3734095f3f4452e8f59c69
+          git checkout -q -b droidian FETCH_HEAD
+          git -c user.name=harshu -c user.email=harshu@localhost am ../../patches/*.patch
+      - name: Build
+        run: |
+          docker run --rm -v "$PWD/packages:/buildd" quay.io/droidian/build-essential:current-amd64 bash -c '
+            set -e -o pipefail
+            apt-get update
+            apt-get install -y linux-packaging-snippets
+            git config --global --add safe.directory /buildd/sources
+            cd /buildd/sources
+            rm -f debian/control
+            debian/rules debian/control
+            RELENG_HOST_ARCH=arm64 releng-build-package 2>&1 | tee /buildd/build.log
+          '
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: kernel
+          path: |
+            packages/*.deb
+            packages/build.log
+            packages/sources/out/KERNEL_OBJ/boot.img
