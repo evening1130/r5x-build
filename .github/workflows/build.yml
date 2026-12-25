@@ -11,6 +11,7 @@ jobs:
           mkdir -p packages/sources
           cd packages/sources
           git init -q
+          git remote add origin https://github.com/KharaMe-devices/kernel_realme_r5x.git
           git fetch --depth 1 https://github.com/KharaMe-devices/kernel_realme_r5x.git be4f06165cd0a576ea3734095f3f4452e8f59c69
           git checkout -q -b droidian FETCH_HEAD
           git -c user.name=harshu -c user.email=harshu@localhost am ../../patches/*.patch
