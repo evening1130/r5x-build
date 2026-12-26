@@ -1,0 +1,25 @@
+From 872300f8905683a014449eb86eda55a4315a5d72 Mon Sep 17 00:00:00 2001
+From: harshu <harshu@localhost>
+Date: Sat, 26 Dec 2026 22:02:02 +0800
+Subject: [PATCH] Ignore skip_initramfs
+
+---
+ init/initramfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/init/initramfs.c b/init/initramfs.c
+index 5ea7f1b5e..4a8444e67 100644
+--- a/init/initramfs.c
++++ b/init/initramfs.c
+@@ -614,7 +614,7 @@ static int __init skip_initramfs_param(char *str)
+ {
+ 	if (*str)
+ 		return 0;
+-	do_skip_initramfs = 1;
++	do_skip_initramfs = 0;
+ 	return 1;
+ }
+ __setup("skip_initramfs", skip_initramfs_param);
+-- 
+2.47.3
+
