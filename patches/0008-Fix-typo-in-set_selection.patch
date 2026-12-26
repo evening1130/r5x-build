@@ -1,0 +1,25 @@
+From aa5e6cf9e6497406e6466ae2525c3aa8201bb91f Mon Sep 17 00:00:00 2001
+From: harshu <harshu@localhost>
+Date: Sat, 26 Dec 2026 21:09:27 +0800
+Subject: [PATCH] Fix typo in set_selection
+
+---
+ drivers/tty/vt/selection.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/tty/vt/selection.c b/drivers/tty/vt/selection.c
+index 565ac4ea7..d27a034e3 100644
+--- a/drivers/tty/vt/selection.c
++++ b/drivers/tty/vt/selection.c
+@@ -336,7 +336,7 @@ int set_selection(const struct tiocl_selection __user *v,
+ 
+ 	mutex_lock(&sel_lock);
+ 	console_lock();
+-	et = __set_selection(v, tty);
++	ret = __set_selection(v, tty);
+ 	console_unlock();
+ 	mutex_unlock(&sel_lock);
+ 
+-- 
+2.47.3
+
