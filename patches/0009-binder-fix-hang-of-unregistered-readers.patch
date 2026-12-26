@@ -1,0 +1,27 @@
+From 342230876d39a143409af7f82ce7cabba3bb2ee0 Mon Sep 17 00:00:00 2001
+From: harshu <harshu@localhost>
+Date: Sun, 27 Dec 2026 00:12:04 +0800
+Subject: [PATCH] binder: fix hang of unregistered readers
+
+---
+ drivers/android/binder.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/drivers/android/binder.c b/drivers/android/binder.c
+index af4ce11ef..413a6ad08 100644
+--- a/drivers/android/binder.c
++++ b/drivers/android/binder.c
+@@ -1034,9 +1034,7 @@ static bool binder_has_work(struct binder_thread *thread, bool do_proc_work)
+ static bool binder_available_for_proc_work_ilocked(struct binder_thread *thread)
+ {
+ 	return !thread->transaction_stack &&
+-		binder_worklist_empty_ilocked(&thread->todo) &&
+-		(thread->looper & (BINDER_LOOPER_STATE_ENTERED |
+-				   BINDER_LOOPER_STATE_REGISTERED));
++		binder_worklist_empty_ilocked(&thread->todo);
+ }
+ 
+ static void binder_wakeup_poll_threads_ilocked(struct binder_proc *proc,
+-- 
+2.47.3
+
