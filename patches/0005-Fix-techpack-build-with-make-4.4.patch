@@ -1,0 +1,24 @@
+From 4eb72838660fb73d4a21524087fcf392798a317f Mon Sep 17 00:00:00 2001
+From: harshu <harshu@localhost>
+Date: Sat, 26 Dec 2026 18:21:16 +0800
+Subject: [PATCH] Fix techpack build with make 4.4
+
+---
+ scripts/Makefile.lib | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
+index 2281f7875..94c553f35 100644
+--- a/scripts/Makefile.lib
++++ b/scripts/Makefile.lib
+@@ -192,6 +192,7 @@ $(foreach m, $(notdir $1), \
+ 	$(eval $(obj)/$m: \
+ 	$(addprefix $(obj)/, $(foreach s, $3, $($(m:%$(strip $2)=%$(s)))))))
+ endef
++unexport multi_depend
+ 
+ ifdef REGENERATE_PARSERS
+ 
+-- 
+2.47.3
+
